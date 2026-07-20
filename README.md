@@ -1,59 +1,59 @@
-# electron-vite-vue
+# electron-vue-vite
 
-🥳 Really simple `Electron` + `Vue` + `Vite` boilerplate.
+Electron + Vue 3 + Vite 桌面应用模板。
 
-[![GitHub Build](https://github.com/electron-vite/electron-vite-vue/actions/workflows/build.yml/badge.svg)](https://github.com/electron-vite/electron-vite-vue/actions/workflows/build.yml)
-[![GitHub Discord](https://img.shields.io/badge/chat-discord-blue?logo=discord)](https://discord.gg/sRqjYpEAUK)
+## 特性
 
-## Features
+- 基于 Electron + Vue 3 + Vite
+- IPC 通信示例：应用信息、系统信息、对话框、文件操作、窗口控制
 
-📦 Out of the box
-🎯 Based on the official [template-vue-ts](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-vue-ts), less invasive
-🌱 Extensible, really simple directory structure
-💪 Support using Node.js API in Electron-Renderer
-🔩 Support C/C++ native addons
-🖥 It's easy to implement multiple windows
-
-## Quick Setup
+## 快速开始
 
 ```sh
-# clone the project
-git clone https://github.com/electron-vite/electron-vite-vue.git
+# 安装依赖
+pnpm install
 
-# enter the project directory
-cd electron-vite-vue
+# 开发
+pnpm dev
 
-# install dependency
-npm install
-
-# develop
-npm run dev
+# 构建
+pnpm build
 ```
 
-## Debug
+## 构建命令
 
-![electron-vite-react-debug.gif](https://github.com/electron-vite/electron-vite-react/blob/main/electron-vite-react-debug.gif?raw=true)
+| 平台 | 命令 |
+|---|---|
+| Windows x64 | `pnpm build:win:x64` |
+| Windows arm64 | `pnpm build:win:arm64` |
+| Windows ia32 | `pnpm build:win:ia32` |
+| macOS arm64 | `pnpm build:mac:arm64` |
+| macOS x64 | `pnpm build:mac:x64` |
+| Linux x64 | `pnpm build:linux:x64` |
+| Linux arm64 | `pnpm build:linux:arm64` |
+| Linux armv7l | `pnpm build:linux:armv7l` |
 
-## Directory
+## 目录结构
 
-```diff
-+ ├─┬ electron
-+ │ ├─┬ main
-+ │ │ └── index.ts    entry of Electron-Main
-+ │ └─┬ preload
-+ │   └── index.ts    entry of Preload-Scripts
-  ├─┬ src
-  │ └── main.ts       entry of Electron-Renderer
-  ├── index.html
-  ├── package.json
-  └── vite.config.ts
 ```
-
-## Security Note
-
-The `renderer: {}` preset in `vite.config.ts` is only a Vite adapter that polyfills Electron, Node.js APIs and native modules for the renderer process. It is not the same as enabling Node integration. If you want direct Node.js access in the renderer, enable `nodeIntegration` in the `BrowserWindow` webPreferences in the main process and review the security impact carefully.
-
-## FAQ
-
-- [C/C++ addons, Node.js modules - Pre-Bundling](https://github.com/electron-vite/vite-plugin-electron-renderer#dependency-pre-bundling)
-- [dependencies vs devDependencies](https://github.com/electron-vite/vite-plugin-electron-renderer#dependencies-vs-devdependencies)
+├── electron
+│   ├── main/          主进程
+│   │   ├── index.ts
+│   │   └── ipc.ts
+│   └── preload/       预加载脚本
+│       ├── index.ts
+│       ├── ipc-renderer.ts
+│       ├── electron-api.ts
+│       ├── loading.ts
+│       └── types.ts
+├── shared/            共享类型
+│   └── electron-types.ts
+├── src/               渲染进程（Vue）
+│   ├── demos/ipc.ts
+│   ├── App.vue
+│   └── main.ts
+├── electron-builder.json
+├── vite.config.ts
+├── tsconfig.json
+└── package.json
+```

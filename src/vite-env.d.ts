@@ -6,7 +6,12 @@ declare module '*.vue' {
   export default component
 }
 
-interface Window {
-  // expose in the `electron/preload/index.ts`
-  ipcRenderer: import('electron').IpcRenderer
+import type { ElectronAPI } from '../shared/electron-types'
+import type { IpcRenderer } from 'electron'
+
+declare global {
+  interface Window {
+    ipcRenderer: IpcRenderer
+    electronAPI: ElectronAPI
+  }
 }
