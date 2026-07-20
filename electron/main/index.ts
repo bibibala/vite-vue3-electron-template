@@ -106,6 +106,12 @@ function setupEditMenu() {
         { role: 'selectAll', label: '全选' },
       ],
     },
+    ...(VITE_DEV_SERVER_URL ? [{
+      label: '视图',
+      submenu: [
+        { role: 'toggleDevTools', label: '切换开发者工具' },
+      ],
+    } as Electron.MenuItemConstructorOptions] : []),
   ]
   Menu.setApplicationMenu(Menu.buildFromTemplate(template))
 }

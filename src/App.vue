@@ -6,7 +6,7 @@ import {
   showInfoDialog, showConfirmDialog,
   openFile, readFileContent, writeFileContent,
   minimizeWindow, maximizeWindow, closeWindow,
-} from './demos/ipc'
+} from '@/actions/ipc'
 
 const filePath = defineModel<string>('filePath', { default: '' })
 const fileContent = defineModel<string>('fileContent', { default: '' })
